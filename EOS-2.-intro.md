@@ -101,17 +101,86 @@ Wallets:
 
 #### 2. open a wallet
 - cleos wallet open
+- cleos wallet list
+- return : 
 
-#### 2. open a wallet
-####  Unlock it
-- unlock이 안됨 ㅜ,,
+```
+Wallets:
+[
+  "default"
+]
+```
 
-#### 개발 key import도 안됨.
+#### 3. Unlock it
+- cleos wallet unlock 명령어 입력후 저장된 password 입력.
 - wallet의 default 계정을 unlock 하려는데 password를 입력하면 아래와 같이 에러가 뜬다. 
 - Error 3010003: Invalid private key
 --> 현재 작업중이라 안됨.
+- 만약 정상적으로 unlock이 된다면 아래의 결과 리턴
+
+```
+Wallets:
+[
+  "default *"
+]
+```
+
+- wallet 을 password로 unlock하면 private key가 나오고 // 개발키 (development key)를 생성하려면 private key가 필요하다. 
+
+#### 4. Import keys into your wallet
+- 개인키를 생성할때 아래 명령어 Generate a private key, cleos has a helper function for this, just run the following.
+- `cleos wallet create_key`
+- 잘 되면 아래와 같이 리턴함.
+- `Created new private key with a public key of: "EOS8PEJ5FM42xLpHK...X6PymQu97KrGDJQY5Y"`
+
+#### 6. Import the Development Key
+- 개발 키 가져 오기.
+- 모든 새로운 EOSIO 체인에는 "eosio"라는 기본 "시스템"사용자가 있습니다. 
+- 이 계정은 EOSIO 체인의 관리 및 합의를 지시하는 시스템 계약을로드하여 체인을 설정하는 데 사용됩니다. 
+- 모든 새로운 EOSIO 체인에는 개발 키가 있으며,이 키는 동일합니다. 
+- 시스템 사용자 (eosio)를 대신하여 트랜잭션에 서명하려면이 키를로드하십시오.
 
 
+## Create Test Accounts
+- account  
+> 계정은 블록 체인에 저장되어 보낸 사람 /받는 사람을 식별하는 데 사용되는 권한 모음입니다.   
+권한을 구성한 방법에 따라 개인 또는 개인의 그룹이 소유 할 수있는 유연한 권한 구조가 있습니다.   
+블록 체인에 유효한 거래를 보내거나 받으려면 계정이 필요합니다.   
+
+
+- 아래와 같이 생성하면 owner key가 필요하다고 나온다 .
+- `cleos create account eosio alice \`  
+
+```
+cleos create account eosio alice \
+> 
+ERROR: RequiredError: OwnerKey
+Create a new account on the blockchain (assumes system contract does not restrict RAM usage)
+Usage: cleos create account [OPTIONS] creator name OwnerKey [ActiveKey]
+
+Positionals:
+  creator TEXT                The name of the account creating the new account (required)
+  name TEXT                   The name of the new account (required)
+  OwnerKey TEXT               The owner public key for the new account (required)
+  ActiveKey TEXT              The active public key for the new account
+```
+
+- 계정을 만드는 동안 오류가 발생하면 지갑이 잠금 해제되어 있는지 확인하십시오.
+- cleos wallet list
+- 아래에서 볼 수 있듯이 지갑 이름 옆에 별표 (*)가 있어야합니다.   
+```  
+Wallets:
+[
+  "default *"
+]
+```   
+
+
+
+
+
+- 계정을 만들려면 EOS 키 세트가 필요합니다. 를 사용하여 EOS 키 세트를 생성 할 수 있습니다
+- ./cleos create key..
 
 
 
