@@ -12,6 +12,7 @@
 ## abi 파일
 - 액션, 타입 등이 정의된 파일
 - ABI (Application Binary Interface)는 JSON과 Binary 표현간에 사용자 작업을 변환하는 방법에 대한 JSON 기반 설명입니다. 
-- ABI (Application Binary Interface)는 JSON과 Binary 표현간에 사용자 작업을 변환하는 방법에 대한 JSON 기반 설명입니다.
 
+## hello world tutorials
+- account를 생성한 doublechain4 계정이 unlock된 상태로 실행되어야 한다. 
 
