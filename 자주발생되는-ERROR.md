@@ -12,7 +12,8 @@
 ## resolved
 - 결국 근본 원인은 defualt wallet에 account를 만들때 생성한 private key를 import 해주지 않아서 였다!!!!!!
 - account 를 create 하기 전, 먼저 key를 import 시키고난뒤, 키에서 생성된 private key와 public key를 보고 
-owner key를 지정해서 생성한뒤, 남은 private key를 default wallet에 import 해줘야 했다. 
+owner key를 지정해서 생성한뒤, 남은 private key를 default wallet에 import 해줘야 했다. (내가 애매하게 알던것에 해답이 있었음... ㅠㅠ)
+---> https://github.com/EOSIO/eos/issues/4432
 - 그래야 해당 account에 대한 권한이 생기고 위의 에러들이 해결된다.
 - 아직 정확히 wallet, account 의 관계를 잘모르겠지만.. 일단 해결. 
 - unlock이 서명하는건가? 아무튼 뭔가 deploy라던지, transfer를 실행하기 위해선 default wallet을 unlock 해야 했고, 그 wallet의 unlock에 대한 효력이있으려면 내가 deploy할때 적용한 account에 대한 private key가 적용되어야 했다. 
