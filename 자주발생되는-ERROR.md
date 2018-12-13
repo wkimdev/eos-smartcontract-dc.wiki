@@ -15,5 +15,7 @@
 owner key를 지정해서 생성한뒤, 남은 private key를 default wallet에 import 해줘야 했다. 
 - 그래야 해당 account에 대한 권한이 생기고 위의 에러들이 해결된다.
 - 아직 정확히 wallet, account 의 관계를 잘모르겠지만.. 일단 해결. 
+- unlock이 서명하는건가? 아무튼 뭔가 deploy라던지, transfer를 실행하기 위해선 default wallet을 unlock 해야 했고, 그 wallet의 unlock에 대한 효력이있으려면 내가 deploy할때 적용한 account에 대한 private key가 적용되어야 했다. 
 
+- 그리고, 정글넷에서 계정 생성하는거랑 cleos에서 생성하는거랑 똑같다. 다만 정글넷에서 account를 생성하게 되면 defulat에 private key를 import 해주는걸 어떻게 하지...?? 그게 문제.. 
 
