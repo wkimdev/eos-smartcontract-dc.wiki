@@ -20,3 +20,17 @@ owner key를 지정해서 생성한뒤, 남은 private key를 default wallet에 
 
 - 그리고, 정글넷에서 계정 생성하는거랑 cleos에서 생성하는거랑 똑같다. 다만 정글넷에서 account를 생성하게 되면 defulat에 private key를 import 해주는걸 어떻게 하지...?? 그게 문제.. 
 
+# cleos account create 방법
+## 1. key 생성하기(public key, private key)
+cleos create key --to-console
+
+## 2. key import 하기 (private key)
+cleos wallet import
+
+## issue: Error 3080001: Account using more than allotted RAM usage
+- 생성하려는 계정에 대한 allotted RAM usage이 부족하다고 나온다. 
+- -p, -f option을 줘봤지만 그대로임.
+- 하지만 정글넷에서 생성하면 에러없이 잘 생성된다. 
+
+## 3. default wallet 의 private key확인(password넣고)
+cleos wallet private_keys
