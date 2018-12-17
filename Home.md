@@ -8,4 +8,4 @@ Welcome to the eos-smartcontract-dc wiki!
 - 중요한 eos account에 대한 개념은 꼭 숙지하자  
 [1. eos account](https://github.com/wkimdev/eos-smartcontract-dc/wiki/5.1-EOS-Account)  
 [2. eos account](https://github.com/wkimdev/eos-smartcontract-dc/wiki/5.2-EOS-Account)  
-[3. eos account create](https://github.com/wkimdev/eos-smartcontract-dc/wiki/5.3-EOS-Account)  
+[3. eos account create](https://github.com/wkimdev/eos-smartcontract-dc/wiki/5.2-EOS-Account-%EC%83%9D%EC%84%B1%EB%B2%95)  
