@@ -18,7 +18,7 @@ user@user:~/jungle/JungleTestnet-doublechain4$ sudo ./start.sh
 - `cat hello.contracts.md` : contract 읽기.
 
 ## keosd &
-- 이게 무슨명령어지?
+- keosd 시작 명령어
 
 ## testnet 계정 정보 확인
 - `./cleos.sh get account doublechain4`
@@ -56,7 +56,7 @@ user@user:~/jungle/JungleTestnet-doublechain4$ sudo ./start.sh
 ## wallet 생성 명령어
 - ./cleos.sh wallet create --to-console -n kim
 
-## 계정으로 contract 실행?? 저 hi 가 뭐지.. 
+## 계정으로 contract 실행
 - `./cleos.sh push action doublechain4 hi '["wkimdev2"]' -p doublechain4`
  
 
