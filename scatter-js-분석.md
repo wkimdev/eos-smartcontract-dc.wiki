@@ -15,5 +15,12 @@ let publicKey;
     }
 ```
 
-## 
+## getIdentity
+- identity값은 어떻게 인증을 할까???  
 
+```
+// @deprecated - Use `login(requiredFields)`
+	getIdentity(requiredFields){
+		return this.login(requiredFields);
+	}
+```
