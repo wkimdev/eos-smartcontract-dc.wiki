@@ -17,6 +17,8 @@ let publicKey;
 
 ## getIdentity
 - identity값은 어떻게 인증을 할까???  
+- identity창으로 가면, 연결된 블록체인 네트워크 리스트와 account list들이 있고 선택한 계정에 대한 import 버튼 클릭을 통해 계정을 Random~~ 라는 id와 함께 ~@active로 불러올 수 있게 된다.   
+- 코드를 보면 requiredFields를 인자값으로 받아 login을 수행하게 된다.
 
 ```
 // @deprecated - Use `login(requiredFields)`
@@ -24,3 +26,35 @@ let publicKey;
 		return this.login(requiredFields);
 	}
 ```
+
+- login function은 socketservice를 통해 request된 getOrRequestIdentity api를 요청하게 된다.
+- 리턴타입 Promise<any>
+- random id는 어디서 가져오지???? ==> request.id = random();
+
+```
+/***
+* Logs a user into your application
+* @param requiredFields
+* @returns {Promise<any>}
+*/
+login(requiredFields){
+    throwNoAuth();
+    return SocketService.sendApiRequest({
+    type:'getOrRequestIdentity',
+    
+    payload:{
+       fields:requiredFields
+     }
+    }).then(id => {
+      if(id) this.identity = id;
+      return id;
+    });
+}	
+``` 
+
+## service 폴더의 socketService class
+- storageService에 socket service에서 처리한걸 집어넣었다 뺀다..?(concurrentmap이 했던 역할처럼)
+- socketService는.. websocket으로 아래 서버에 연결한다. 
+- 여기로 api를 요청한다. 
+`const hostname = ssl ? 'local.get-scatter.com:50006' : '127.0.0.1:50005';`
+
