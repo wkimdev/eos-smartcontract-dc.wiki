@@ -19,3 +19,8 @@ account addressbook2 has insufficient ram; needs 2996 bytes has 0 bytes
 
 - 새로 계정을 생성하려고 하는데 ram이 없다고한다??? 계정을 생성도 안했는데 ram을 가지고 있을 수 있나????    
 - 왜 생성되지도 않는 계정에 대한 ram이 없다는지 모르겠다. 이상하게도 정글넷에서 생성하면 아무 이상없이 잘 생성된다. 둘의 차이가 뭘까???   
+
+## assertion failure with message: no active bid for name
+- EOS에서, 12자리 이하 길이의 account명은 투표를 통해 생성한다. 
+- 12자리의 계정name으로 생성해야 한다. 
+
