@@ -30,7 +30,13 @@ account addressbook2 has insufficient ram; needs 2996 bytes has 0 bytes
 > 계정이름 및에 ==> by doublechin4 (모계정 기반 생성)   
 > 정글넷에서 생성시 ==> by junglefaucet 8 days ago    
 - eosio는 컨트랙트 기반이라 확장성이 더 큰 것 같다. 다만 ram을 사야하는 부분들이 있다..   
-
+- 트랜잭션을 확인해보면 doublechain4 모계정에 대해 key가 active되는 걸 볼 수 있다.
+```
+creator: doublechain4
+name: doubletestab
+owner: { "threshold": 1, "keys": [ { "key": "EOS592NLgZJAaUAR2FYK8f959bYVQguULpfK4ZsPBa3KrTLMEVUAU", "weight": 1 } ], "accounts": [], "waits": [] }
+active: { "threshold": 1, "keys": [ { "key": "EOS592NLgZJAaUAR2FYK8f959bYVQguULpfK4ZsPBa3KrTLMEVUAU", "weight": 1 } ], "accounts": [], "waits": [] }
+```
 
 
 ## assertion failure with message: no active bid for name
