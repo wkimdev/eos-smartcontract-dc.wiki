@@ -26,6 +26,9 @@ account addressbook2 has insufficient ram; needs 2996 bytes has 0 bytes
 - abi를 보면 newaccount에 대한 action arqument값들을 볼 수 있다.
 - 아래처럼 실행하면, 계정이 생성된다!!!!!  
 `cleos system newaccount --stake-net "0.1000 EOS" --stake-cpu "0.1000 EOS" --buy-ram-kbytes 8 doublechain4 doubletestab EOS592NLgZJAaUAR2FYK8f959bYVQguULpfK4ZsPBa3KrTLMEVUAU`  
+- 위처럼 계정생성을 하면 정글넷에서 확인시, cleos로 생성했을때와 정글넷에서 생성했을때의 차이가 아래와 같이 있다.   
+> 계정이름 및에 ==> by doublechin4 (모계정 기반 생성)   
+> 정글넷에서 생성시 ==> by junglefaucet 8 days ago    
 - eosio는 컨트랙트 기반이라 확장성이 더 큰 것 같다. 다만 ram을 사야하는 부분들이 있다..   
 
 
