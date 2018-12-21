@@ -14,6 +14,9 @@ Welcome to the eos wiki!
 ## EOS Contract
 - [Token contract create/transfer](https://github.com/wkimdev/eos-smartcontract-dc/wiki/7.-EOS-Token-Contract)
 
+#### 주의할점
+- private network에서 생성할때와 mainnet에서 사용할때의 cleos option이 다를 수 있다.
+- private network의 경우 ram을 구입할 필요가 없기 때문에 여기서 되었던 코드가, 실제 ram을 구매해서 트랜잭션을 수행해야하는 mainnet에선 달라질 수 있다!
 
 ## Scatter, Scattellet
 - 
