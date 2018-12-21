@@ -58,3 +58,11 @@ login(requiredFields){
 - 여기로 api를 요청한다. 
 `const hostname = ssl ? 'local.get-scatter.com:50006' : '127.0.0.1:50005';`
 
+## throwNoAuth
+## sendApiRequest
+
+
+## isomorphic-ws 
+- 이 모듈을 사용하기 전에 ws가 WebSocket과 완벽하게 호환되는 API가 아니라는 것을 알아야합니다. 항상 노드와 브라우저 모두에 대해 코드를 테스트해야합니다.
+
+
