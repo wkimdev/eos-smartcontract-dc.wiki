@@ -239,6 +239,54 @@ const throwIfNoIdentity = args[0];
 ```
 
   
+#### plugin-eosjs2
+- 'scatterjs-core' import
+- const proxy 선언 (dummy, handler) 인자로 받음.  
+`const proxy = (dummy, handler) => new Proxy(dummy, handler);`  
+- plugin-eosjs과 hookProvider, signatureProvider이 다르다. 
+- hookProvider에서 fieldsFetcher = null 를 인자로 더 받고 최종적으로 identityFromPermissions, requestSignature api를 호출한다.(아래는 더 디테일한 설명)   
+  * netword를 fromJson으로 받음 
+  * plugin-eosjs에 비해 return {..}구문에서 더 많은 처리를 한다. 
+     * 'getAvailableKeys'에서 asynce로 함수를 처리할때 return await SocketService.sendApiRequest로 처리한다. (Eosjs에서는 new Promise로 처리)
+        * 그리고 .then에선 publicKey와 blockchain값을 처리해 id.accounts.filter 로 return 한다.
+        * sendApiRequest할때 identityFromPermissions api를 호출한다.
+     * 'sign' 함수에서는 signargs 인자값을 받아 async로 처리한다.
+        * signargs.serializedTransaction를 hex string으로 처리 ==> `Buffer.from(signargs.serializedTransaction).toString('hex')` 
+        * return new Promise(async (resolve, reject) => {..구문내에서 requestSignature api를 호출한다.   
+
+    
+```
+export default class ScatterEOS extends Plugin {
+  constructor(){
+        super(Blockchains.EOS, PluginTypes.BLOCKCHAIN_SUPPORT);
+    }
+  
+  hookProvider(network, fieldsFetcher = null){
+      return {
+            getAvailableKeys:async () => {       
+                return await SocketService.sendApiRequest({
+                    type:'identityFromPermissions',
+                    payload:{}
+                }).then(id => {
+                    return id.accounts.filter(x => x.blockchain === Blockchains.EOS).map(x => x.publicKey)
+                }
+            }
+
+            sign:async (signargs) => {
+                return new Promise(async (resolve, reject) => {
+                    SocketService.sendApiRequest({
+                        type:'requestSignature',
+                        payload
+                    }).then(x => resolve(x.signatures))
+                }
+            }
+
+      }
+  }
+
+}
+```  
+
 
 
 
