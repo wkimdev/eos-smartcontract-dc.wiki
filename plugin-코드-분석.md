@@ -1,5 +1,5 @@
 
-- scatter-js tree 구조  
+## scatter-js tree 구조  
 
 ```
 └── scatter-js
@@ -12,17 +12,9 @@
     │   ├── scatterjs-plugin-eosjs2.min.js
     │   ├── scatterjs-plugin-tron.min.js
     │   └── scatterjs-plugin-web3.min.js
-    ├── lerna-debug.log
-    ├── lerna.json
     ├── mock-sites
     │   ├── eosjs-esm
     │   │   ├── index.html
-    │   │   ├── main.bundle.js
-    │   │   ├── main.bundle.js.map
-    │   │   ├── main.js
-    │   │   ├── package-lock.json
-    │   │   ├── package.json
-    │   │   ├── webpack.config.js
     │   .....
     ├── package.json
     ├── packages
@@ -106,9 +98,21 @@
 
 ```
 
-## 
-- 다른 블록체인 확장 가능성? 할 수 있는데 어디서 봤었지??? 가물.. 찾아보자!
-- 각 소스코드 이름 및 기능 메서드 확인
+## Supported Blockchains
+- Scatter이 지원하는 블록체인은 {eos, ethereum, tron} 이다.
+- blockchain support를 통해 네트워크를 구축하고 signature providers를 이용할 수 있다.
+
+## Networks
+- Scattering Networks는 특히 사용자의 Scatter에서 블록 체인 계정을 가져 와서 서명 공급자를 초기화하는 데 사용 
+
+## Requirable Fields
+- ...
+
+## What are Identities?
+- ...
+
+## Signature providers for Web Applications
+- ...
 
 ## core Plugins
 - 구성   
