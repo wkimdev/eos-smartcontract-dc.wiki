@@ -287,6 +287,97 @@ export default class ScatterEOS extends Plugin {
 }
 ```  
 
+    
+- signatureProvider : ...args로 인자값을 받고 return 시 (network, _api, _options = {})를 인자로 받는 함수 실행 값을 받는다. 
+  * 구문안에서 signatureProvider 변수는 this.hookProvider(network, fieldsFetcher)를 리턴받은 값이다.
+  * return proxy(..)를 수행할때 인자값으로 signatureProvider를 받는다. 
+  * proxy는 eosjs 객체와 scatter 사이에 있다. 이것은`requiredFields` 배열을 트랜잭션에 추가하는 것과 같은 특별한 기능을 추가하는 데 사용됩니다   
+  
+```
+return proxy(new _api(Object.assign(_options, {signatureProvider})), {
+    get(eosInstance, method) {
+        return (...args) => {
+            if(typeof eosInstance[method] === 'undefined'){
+                // ???
+                throw new Error(`${method} does not exist on the eosjs.Api() object.`)
+            }
+            const rqf = args.find(arg => arg.hasOwnProperty('requiredFields'));
+            requiredFields = rqf ? rqf.requiredFields : {};
+            return eosInstance[method](...args)
+        }
+    }
+}); // Proxy
+```
+  
+## plugin-tron
+- hookProvider : Tron hook provider not enabled yet.
+- signatureProvider : ...args를 인자값으로 받고 return (network, _tron) => { ... } 를 수행한다. 
+  * const getSigner = (abi = null) => { .. } 에서 return signargs => {를 할때 return new Promise((resolve, reject) => { 구문내에선 transaction, payload, requestSignature api 요청 구문을 받는다. transaction object를 처리하는게 다른 plugin들과 차이가 있다. 
+  * const setAddress = () => { .. } 에선 id,address값을 받는다.
+  * return proxy(_tron, { get(instance, method) { ..} }) 구문에선, 앞서 set했던 setAddress(), getSigner()값을 받아 if(method === 'contract') {..에서 인자값으로 넣어 처리한다. 
+
+
+## plugin-web3
+- 이더리움은 특이하게 let ethNetwork; 선언 구문이 따로 되어 있다.(다른 blockchain은 class 선언 구문위에 주로 const proxy = (dummy, handler) => new Proxy(dummy, handler) 로 선언되어 있다)
+- scatterjs-core 외에 web3, ethereumjs-util을 또 import 받는다.   
+    
+```
+import ProviderEngine from 'web3-provider-engine';
+import RpcSubprovider from 'web3-provider-engine/subproviders/rpc';
+import WebsocketSubprovider from 'web3-provider-engine/subproviders/websocket';
+import HookedWalletSubprovider from "web3-provider-engine/subproviders/hooked-wallet";
+import ethUtil from 'ethereumjs-util';
+
+```
+- ScatterEthereumWallet class가 따로 있다. 이는 plugins을 상속받은 sactterETH signatureProvider(...args){..} 구문내의 HookedWalletSubprovider에서 사용된다. 
+
+
+#### ScatterEthereumWallet
+- constructor()에선 getAccounts, signTransaction을 받아 인스턴스화 시킨다.
+- async getAccounts(callback)
+   * await SocketService.sendApiRequest 로 'identityFromPermissions' api를 호출한다. 
+   * accounts를 받아 리턴한다. 
+- async signTransaction(transaction)
+   * ethNetwork 값을 확인한다
+   * transaction의 gas, value, data 값들을 처리.
+   * Contract ABI값을 확인
+   * await SocketService.sendApiRequest에서 'requestSignature' api를 호출한다. 
+   * signatures를 리턴한다. 
+
+#### ScatterETH
+- constructor()에서 인스턴스 초기화
+- hookProvider에선 throw new Error( .. )
+- signatureProvider(...args){ .. } 
+  * return (_network, _web3) => { ... _network와 _web3인자값을 받아 리턴 수행 
+     * ethNetwork로부터 protocol, hostport를 받아 rpcUrl로 선언한다. 
+     * ProviderEngine(), _web3(engine) 인스턴스 객체를 선언한다 .
+     * `new HookedWalletSubprovider(new ScatterEthereumWallet())`구문을 통해 walletSubprovider를 받고, 이 값을 통해 Web3ProviderEngine 의 addProvider를 실행한다.
+     * engine.start() 를 하고 web3를 반환한다.   
+  
+```
+signatureProvider(...args){
+    return (_network, _web3) => {
+        ethNetwork = Network.fromJson(_network);
+        const rpcUrl = `${ethNetwork.protocol}://${ethNetwork.hostport()}`;
+        const engine = new ProviderEngine();
+        const web3 = new _web3(engine);
+
+        const walletSubprovider = new HookedWalletSubprovider(new ScatterEthereumWallet());
+        engine.addProvider(walletSubprovider);
+
+        if(ethNetwork.protocol.indexOf('http') > -1) engine.addProvider(new RpcSubprovider({rpcUrl}));
+        else engine.addProvider(new WebsocketSubprovider({rpcUrl}));
+
+        engine.start();
+        return web3;
+    }
+}
+```
+
+
+
+
+
 
 
 
