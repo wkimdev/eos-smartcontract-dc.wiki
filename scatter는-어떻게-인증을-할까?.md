@@ -100,10 +100,9 @@ if(scatter.identity){ /*...*/ }
 
 #### Identities as an Authentication System
 - identity에는 고유한 '키 쌍(keypairs)'이 있으며 identity의 개인 키(private key)를 사용하여 도메인이나 출처에 서명하도록하여 사용자를 인증(authenticate)하는 데 사용할 수 있다.
-- 그런 다음 파일에있는 공개 키(public key)로 결과에 서명했는지 다시 한 번 확인할 수 있고 password를 입력하지 않고도 토큰을 발행 할 수 있다. 
---> ????
+- 그런 다음 파일에있는 공개 키(public key)로 결과에 서명했는지 다시 한 번 확인할 수 있고 password를 입력하지 않고도 토큰을 발행 할 수 있다.   
 - 비대칭 암호화(keypairs)로 작동하기 때문에 블록체인과 무관할 뿐만 아니라 중앙집중식 app에서도 작동된다.  
-...? ㅠㅠ 
+  
 ```
 // Once a user has given you an Identity you can simply do
 
