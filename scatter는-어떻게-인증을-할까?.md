@@ -1,18 +1,22 @@
-## supported blockchain 종류
-- 3가지 지정되어 있음
+## Supported blockchain 종류
+- 3가지 지정되어 있음(Eos, eth, trx)
 
-## network?
+## Network?
+<img width="376" alt="2018-12-27 2 38 54" src="https://user-images.githubusercontent.com/32521173/50467206-2d14a800-09e5-11e9-9ddb-e8a4aeff2d9a.png">  
+  
 - scatter에는 네트워크를 설정할 수 있는 기능이 있음.
+- Scatter가 네트워크를 내부적으로 사용하는 이유는 사용자가 어떤 네트워크에 어떤 계정을 가지고 있는지 구분할 수 있기 때문(testnet blockchain network, mainnet network 둘다 저장 가능하다.)
 - Scattering Networks는 특히 사용자의 Scatter에서 블록 체인 계정을 가져 와서 서명 공급자를 초기화(initializing signature providers)하는 데 사용.
-- Scatter가 네트워크를 내부적으로 사용하는 이유는 사용자가 어떤 네트워크에 어떤 계정을 가지고 있는지 구분할 수 있기 때문
-- 항상 chainId를 사용.
-- chainId를 사용함으로서 single identifier하위로 계정을 그룹화하고, 그렇게 함으로서 app은 내부 연결된 네트워크를 모른채 fetch를 할 수 있다.
+- 항상 chainId를 사용(문자열로 지정.
 - chainId가 없으면 계정을 가져올 수 없다.
-- chainId는 문자열로 지정한다.   
+- chainId를 사용함으로서 single identifier하위로 계정을 그룹화하고, 그렇게 함으로서 app은 내부 연결된 네트워크에 대한 정보가 없어도 fetch를 할 수 있다.
+
+
+    
 ```
 // Good
 chainId:'1',
-chainId:'acab4m20dlsdl3DlsSo3',
+chainId:'acab4m20dlsdl3DlsSo3....',
 ```
    
 - example()  
@@ -28,13 +32,133 @@ const network = {
 ```
 
 
-## Requirable Fields
-- 
+## Requirable Fields  
+<img width="434" alt="2018-12-27 12 11 24" src="https://user-images.githubusercontent.com/32521173/50463709-9f2ec200-09d0-11e9-9fce-fbe047bf3cdc.png">  
+  
+- 이미지를 보면 account, personal info..등을 요청하는걸 확인할 수 있다.  
+- scatter의 identity란에서는 personal info값(first name, last name,,), location info값(area name, zip code..)등을 작성하는 란이 있다. 
+- app들이 scatter에서 지정된 필드를 이용해 특정정보(이름이나 지역)를 요청할 수도 있다. (기입란이 있음)
+- 예를 들어 쇼핑 웹 사이트는 구매 상품을 보낼 사람을 알기 위해 성명이 필요할 수 있다. 그렇기 때문에 해당 데이터가 필요한 응용 프로그램에 대해 계정에 대한 개인정보를 추가할 수 있다(의역).
 
-## identifiler
-- 
+#### 블록 체인 계정 가져 오기(accounts)
+- 여러 개의 블록 체인 또는 여러 블록 체인에 대해 여러 개의 계정을 만들 수 있으므로 결과를 분석하고 필요한 계정을 가져와야한다.  
+- 블록 체인 당 여러 계정을 얻으려는 유혹을받을 수도 있지만, 그렇다고해도 각 계정을 하나씩 얻는 것이 더 쉬울 것입니다.  
+- 아래처럼 블록체인 계정을 가져올 수 있음..  
+  
+```
+// EOS
+const account = scatter.identity.accounts.find(account => account.blockchain === 'eos')
 
-## signature
-- 
+// Ethereum
+const account = scatter.identity.accounts.find(account => account.blockchain === 'eth')
+
+// Multiple accounts per blockchain
+const account = scatter.identity.accounts.filter(account => account.blockchain === 'eos')
+
+```
+
+## Identifiler
+- 개인데이터 인증/권한 메커니즘을 위한 것   
+- 개인 정보 보호 기능/사용자가 동일한 양식을 반복적으로 작성하지 않아도 되는 수단을 제공해준다.   
+
+#### 정보 보호 기능   
+- 먼저 id를 요청하기 전에 사용자의 scatter에 접근할 수 없고, 사용자에게 승인을 부여해야 한다.   
+ >  Scattlet wallet에 들어가면 id 버튼 클릭시 Identity Request를 요청한다   
+     --> 활성화 시킬수 있는 account를 accept하면 해당 계정이 활성화 된다.   
+  
+<img width="676" alt="2018-12-27 2 41 18" src="https://user-images.githubusercontent.com/32521173/50467442-4f5af580-09e6-11e9-839b-57845300adf2.png">  
+    
+- 이렇게 함으로서 블록 체인 계정 및 개인 데이터가, scatter와 통합되지 않은 임의의 웹사이트나 사용자가 아직 상호 작용(integrated with Scatter) 및 승인(approve)하지 않은 웹사이트로 유출되는 것을 방지 할 수 있다.  
+   
+#### 사용자 경험 증대
+- 사용자가 여러 웹 사이트에서 동일한 양식을 반복적으로 작성하지 않아도 사용자가 자신의 정보를 얻을 수 있는 수단이 된다.  
+  
+```
+scatter.getIdentity({
+    personal:['firstname', 'lastname'],
+    location:['country'],
+    accounts:[network]
+}).then(identity => {
+
+    // 위의 경우 'firstname', 'lastname'과 같은 필수 필드가 있는 객체가 반환
+    // 도메인 또는 origin에 대한 권한을 사용자의 scatter에 추가 하여 블록체인 서명 요청이나 id 인증과 같은 요청을 허용할 수 있다.
+    console.log(identity);
+
+}).catch(error => {
+    //...
+});
+
+```
+
+#### 한번 로그인하면 permission은 지속된다
+- 사용자가 자신의 ID에 액세스 할 수 있는 권한을 부여한 후(login) 사용자가 페이지를 새로 고치면 더 이상 getIdentity ()를 호출 할 필요가 없다.  
+- 대신 scatter 자체에 id가 있는지 확인할 수 있다.   
+   
+```
+if(scatter.identity){ /*...*/ }
+```
+
+#### Identities as an Authentication System
+- identity에는 고유한 '키 쌍(keypairs)'이 있으며 identity의 개인 키(private key)를 사용하여 도메인이나 출처에 서명하도록하여 사용자를 인증(authenticate)하는 데 사용할 수 있다. (트랜잭션을 생성할때를 말하는건지 아니면 identity를 생성할때를 말하는건지 ??)  
+- 그런 다음 파일에있는 공개 키(public key)로 결과에 서명했는지 다시 한 번 확인할 수 있고 password를 입력하지 않고도 토큰을 발행 할 수 있다. 
+--> test????
+- 비대칭 암호화(keypairs)로 작동하기 때문에 블록체인과 무관할 뿐만 아니라 중앙집중식 app에서도 작동된다.  
+
+```
+// Once a user has given you an Identity you can simply do
+
+scatter.authenticate(12_CHAR_RANDOM_STRING).then(result => {
+
+    // Authentication passed, you can also
+    // double validate the the public key on their
+    // identity has signed the returned `result` which will be
+    // your domain
+
+}).catch(error => {
+    // Authentication Failed!
+});
+```
+
+#### logoff
+- 사용자가 웹 사이트에서 로그 오프하거나 다른 ID / 사용자 이름으로 로그인하려는 경우 `forgetIdentity()`메소드를 사용하면 자신의 ID를 도메인에 연결하는 권한을 제거 할 수 있다.  
+- `scatter.forgetIdentity()`  
+
+    
+## Signature
+## Signature providers for Web Applications
+- 각 블록체인은 각자의 signature provider를 가지고 있고 사용자가 app에 private key를 입력하는대신 트랜잭션에 서명하는 방식으로 scatter를 사용해서 app을 설정하는 쉬운 방법을 제공한다.
+- signature provider가 설정되면 원본 라이브러리(web3, eosjs, tronweb 등)를 사용할때와 동일한 방식으로 사용.
+- 지원되는 블록체인에 대해 signature provider를 설정하는 방식은 두가지가 있다
+
+#### Using a Proxy Provider  
+- 프록시 공급자를 사용하면 서명 요청 중에 사용자의 추가 정보를 얻기 위해 트랜잭션 내에서 requiredFields 객체를 사용할 수 있다.
+  
+```
+// eosjs
+const options = {};
+const eos = scatter.eos( network, Eos, options );
+
+// eosjs2
+const rpc = new eosjs_jsonrpc.JsonRpc(...);
+const api = scatter.eos(network, eosjs2.Api, {rpc});
+```
+
+  
+#### Using a Hook Provider  
+- requiredFields 로직을 사용할 수 없지만, 설정하는 것이 조금 더 간단  
+  
+```
+// eosjs
+const eos = Eos({ httpEndpoint:'yourendpoint.com', signatureProvider:scatter.eosHook(network) })
+
+// eosjs2
+const rpc = new eosjs_jsonrpc.JsonRpc(...);
+const api = new eosjs.Api({ rpc, signatureProvider:scatter.eosHook(network) });
+```  
+- 현재 ScatterETH 및 ScatterTron은 Hook Provider를 지원하지 않는다. 
+  
+
+## Reference
+- https://get-scatter.com/docs/identities
 
 
