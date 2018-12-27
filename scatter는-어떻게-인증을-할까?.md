@@ -38,7 +38,7 @@ const network = {
 - 이미지를 보면 account, personal info..등을 요청하는걸 확인할 수 있다.  
 - scatter의 identity란에서는 personal info값(first name, last name,,), location info값(area name, zip code..)등을 작성하는 란이 있다. 
 - app들이 scatter에서 지정된 필드를 이용해 특정정보(이름이나 지역)를 요청할 수도 있다. (기입란이 있음)
-- 예를 들어 쇼핑 웹 사이트는 구매 상품을 보낼 사람을 알기 위해 성명이 필요할 수 있다. 그렇기 때문에 해당 데이터가 필요한 응용 프로그램에 대해 계정에 대한 개인정보를 추가할 수 있다(의역).
+- 예를 들어 쇼핑 웹 사이트는 구매 상품을 보낼 사람을 알기 위해 성명이 필요할 수 있다. 그렇기 때문에 해당 데이터가 필요한 응용 프로그램에 대해 계정에 대한 개인정보를 추가할 수 있다(나름대로 해석했는데 확실하지 않다.. 코드를 보고 기능을 테스트 해봐야 확실히 이해가 될 것 같다).
 
 #### 블록 체인 계정 가져 오기(accounts)
 - 여러 개의 블록 체인 또는 여러 블록 체인에 대해 여러 개의 계정을 만들 수 있으므로 결과를 분석하고 필요한 계정을 가져와야한다.  
@@ -99,11 +99,11 @@ if(scatter.identity){ /*...*/ }
 ```
 
 #### Identities as an Authentication System
-- identity에는 고유한 '키 쌍(keypairs)'이 있으며 identity의 개인 키(private key)를 사용하여 도메인이나 출처에 서명하도록하여 사용자를 인증(authenticate)하는 데 사용할 수 있다. (트랜잭션을 생성할때를 말하는건지 아니면 identity를 생성할때를 말하는건지 ??)  
+- identity에는 고유한 '키 쌍(keypairs)'이 있으며 identity의 개인 키(private key)를 사용하여 도메인이나 출처에 서명하도록하여 사용자를 인증(authenticate)하는 데 사용할 수 있다.
 - 그런 다음 파일에있는 공개 키(public key)로 결과에 서명했는지 다시 한 번 확인할 수 있고 password를 입력하지 않고도 토큰을 발행 할 수 있다. 
---> test????
+--> ????
 - 비대칭 암호화(keypairs)로 작동하기 때문에 블록체인과 무관할 뿐만 아니라 중앙집중식 app에서도 작동된다.  
-
+...? ㅠㅠ 
 ```
 // Once a user has given you an Identity you can simply do
 
