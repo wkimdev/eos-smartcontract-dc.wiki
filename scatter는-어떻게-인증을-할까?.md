@@ -155,7 +155,24 @@ const rpc = new eosjs_jsonrpc.JsonRpc(...);
 const api = new eosjs.Api({ rpc, signatureProvider:scatter.eosHook(network) });
 ```  
 - 현재 ScatterETH 및 ScatterTron은 Hook Provider를 지원하지 않는다. 
+
+
+---
   
+## 도큐먼트 나의 요약  
+- blockchain과의 연동을 위해 chainId 등의 설정을 해야한다. 메인넷, 테스트넷 등을 연동할 수 있다. 단 supported blockchain은 세가지 한정
+  
+- identity에 personal info..등의 정보를 설정해 놓을 수 있다. 그렇게 함으로서 app들이 필요로 하는 특정 정보를 수집할 수 있게 해준다???(not sure)
+- account를 사용하기위해 대략 이런 메서드를 쓴다 scatter.identity.accounts.find(...)
+  
+* 
+- scatter의 getidentity api로 으로 쉽게 '인증'을 할 수 있고 
+정보 보호 기능을 강화할 수 있다(먼저 id에 접속할 수 없고 사용자에게 승인이 부여되야 하기 때문이다). .. ?? 
+- 그리고 한번 로그인되면 scatter가 unlock될 때까지 로그인이 지속된다.
+- identity는 고유한 키쌍을 가지며 비대칭 암호화로 작동한다.
+
+  
+- 트랜잭션에 사인을 할때 signature provider method가 사용된다 그리고 signature provider는 proxy provider방식과 hook provider 방식으로 구현할 수 있다.  
 
 ## Reference
 - https://get-scatter.com/docs/identities
