@@ -18,5 +18,15 @@ Welcome to the eos wiki!
 - private network에서 생성할때와 mainnet에서 사용할때의 cleos option이 다를 수 있다.
 - private network의 경우 ram을 구입할 필요가 없기 때문에 여기서 되었던 코드가, 실제 ram을 구매해서 트랜잭션을 수행해야하는 mainnet에선 달라질 수 있다!
 
-## Scatter, Scattellet
-- 
+## Scatter
+- scatter의 인증분석을 위한 정리입니다.  
+  
+[1. Scatter, Scattellet 개념 정리 ](https://github.com/wkimdev/eos-smartcontract-dc/wiki/Scatter,-Scattellet)  
+[2. scatter RIDL](https://github.com/wkimdev/eos-smartcontract-dc/wiki/scatter-RIDL)  
+[2. plugin 코드 분석 ](https://github.com/wkimdev/eos-smartcontract-dc/wiki/plugin-%EC%BD%94%EB%93%9C-%EB%B6%84%EC%84%9D)   
+[3. scatter는 어떻게 인증을 할까?](https://github.com/wkimdev/eos-smartcontract-dc/wiki/scatter%EB%8A%94-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%9D%B8%EC%A6%9D%EC%9D%84-%ED%95%A0%EA%B9%8C%3F)  
+[4. scatter js 워크플로우 분석중(그림)](https://github.com/wkimdev/eos-smartcontract-dc/wiki/scatter-js-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%B6%84%EC%84%9D%EC%A4%91)    
+
+
+
+
