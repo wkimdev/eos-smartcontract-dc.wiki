@@ -160,19 +160,60 @@ const api = new eosjs.Api({ rpc, signatureProvider:scatter.eosHook(network) });
 ---
   
 ## 도큐먼트 나의 요약  
-- blockchain과의 연동을 위해 chainId 등의 설정을 해야한다. 메인넷, 테스트넷 등을 연동할 수 있다. 단 supported blockchain은 세가지 한정
-  
-- identity에 personal info..등의 정보를 설정해 놓을 수 있다. 그렇게 함으로서 app들이 필요로 하는 특정 정보를 수집할 수 있게 해준다???(not sure)
-- account를 사용하기위해 대략 이런 메서드를 쓴다 scatter.identity.accounts.find(...)
-  
-* 
-- scatter의 getidentity api로 으로 쉽게 '인증'을 할 수 있고 
-정보 보호 기능을 강화할 수 있다(먼저 id에 접속할 수 없고 사용자에게 승인이 부여되야 하기 때문이다). .. ?? 
-- 그리고 한번 로그인되면 scatter가 unlock될 때까지 로그인이 지속된다.
-- identity는 고유한 키쌍을 가지며 비대칭 암호화로 작동한다.
+- blockchain과의 연동을 위해 chainId 등의 설정을 해야한다. 메인넷, 테스트넷 등을 연동할 수 있다. 단 supported blockchain은 세가지 한정  
+- account를 사용하기위해 대략 이런 메서드를 쓴다 scatter.identity.accounts.find(...)   
+- 한번 로그인되면 scatter가 unlock(forgetidentity api 사용)될 때까지 로그인이 지속된다.
+- identity는 고유한 키쌍을 가지며 비대칭 암호화로 작동한다.(sha256)   
+- 트랜잭션에 사인을 할때 signature provider method가 사용된다 그리고 signature provider는 proxy provider방식과 hook provider 방식으로 구현할 수 있다.   
 
+---
+## 코드 분석
+- 1. login  
+  * 호출 API : getOrRequestIdentity
+  * 기능 설명 : json요청으로 socketservice에 api를 요청할때 로그인 후 getOrRequestIdentity 를 요청한다.  
+    * identify 값을 리턴해주는 것 같다.   
+    * getIndentity 를 통해 응용 프로그램이 사용자의 scatter와 상호작용하고 
+선택한 id를 제공받을 수 있는 '권한'을 요청한다. 
+    * `await scatter.getIdentity({accounts:[network]})`여기까지 밖에 제공되지 않아 정확한 세부 코드는 알 수 가 없다. 
+    * 저 api를 호출해서 id를 return 받는다까지 밖에는 모르겠다.(로그인 할때, 내가 설정한 네트워크내의 account list들이 모두 나오고, 난 그 중 하나를 선택한다(forgetIdentity는 아예 logout이 된 상태이다. )  
+
+- 2. login authenticate  
+  * 호출 api : authenticate
+  * 기능 설명 : 비대칭 암호화를 사용하여 사용자의 '로그인을 인증'  
+      * payload에 nonce값을 가지고 있다. 
+      * auth가 정상적으로 처리되면 아래같은 키값을 리턴한다. 
+      * SIG_K1_K2i8jZwJY5S2xeTGMBKEWUffpatU6FkuvJEef8vVo1ZZEqdieVksFbsTVQQpDvcTETKxyo7KuzJgd8PNs2zyBnc9c9nmJv   
+      * 키를 false로 리턴할시 아래로 표현한다. 
+      * `{type: "identity_missing", message: "Identity no longer exists on the user's keychain", code: 402, isError: true}`  
+      * auth를 호출할때마다 새로 생성된다. 그럼 애를 어떻게 쓰는 걸까????
+`...SIG_K1_KerNgX4A71zecCrSe5m89cWY3Rwz33mAUEDHuv4GvtAwkonVG71Tw1Hx2icAWXiNVNACjDDxExGuP1S4bU9SuW99yWYYiG`  
+`...SIG_K1_KAHif4DKogdJ7dSmsUhzFQGP5hCLJaisTazfxdYLNDiFG8G7ny7EERdupEoSfeSQhbJS6w7f35huDRANMSeFUT9ADkSkmb`   
+      * 인증 은 사용자가 자신에게 부여한 'ID를 소유하고 있음을 증명'
+      * 사용자는 암시 적으로 신뢰하지 않고 ID를 진정으로 소유한다는 사실을 항상 인증
+      * id가 인증되면 도메인은 Id에 첨부된 개인키로 서명 된 다음 응용 프로그램으로 반환된다 .
+      * id에 첨부된 공개키를 사용해 서명의 유효성을 검사한다.   
+      * 애를 통해 서명의 유효성을 검증할 수 있다??
+      * 인증을 받으려면 이미 요청하고 신원을 밝혀야합니다.
+      * 그래서 login이 먼저구나.. ==> To authenticate you must have already requested and been given an identity.  
+      * 그냥 이 값이 있기 때문에 로그인이 완료 되었습니다 . 이게 단가???
+- 아니면 이걸 받아서 무슨 처리를 또 하는게 있나???    
   
-- 트랜잭션에 사인을 할때 signature provider method가 사용된다 그리고 signature provider는 proxy provider방식과 hook provider 방식으로 구현할 수 있다.  
+```
+* sendApiRequest
+pair().then(() => {  구문으로 들어가기 전에
+if(request.type === 'identityFromPermissions' && !paired)
+를 통과하지 못하면 return false를 한다. 
+
+pair().then(() => { 
+    // pair가 된 경우만 return ?
+}
+호출이 될때마다 nonce가 생성되고 
+StorageService 에 get,set을 한다. 
+
+그림 다 틀리고... 
+미들웨어라기 보단 진짜 인증 그 자체이고..
+```
+
 
 ## Reference
 - https://get-scatter.com/docs/identities
