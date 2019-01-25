@@ -1,7 +1,7 @@
 ## scatter-js 워크플로우 분석중   
 ***
 ## scatter-js와 plugin의 상속 구조  
-![2018-12-28 3 58 11](https://user-images.githubusercontent.com/32521173/50505949-ae3d6f00-0ab9-11e9-8eff-ab7e42dc1710.png)  
+![2019-01-25 4 36 42](https://user-images.githubusercontent.com/32521173/51731853-9577a780-20bf-11e9-962b-b58239dcbb0c.png)  
 
   
 
